@@ -1,0 +1,495 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#06080f;
+  color:#fff;
+  font-family:'Outfit',sans-serif;
+  overflow-x:hidden;
+}
+
+img{
+  display:block;
+  width:100%;
+}
+
+button,input{
+  font:inherit;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+.Container{
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  background:
+    radial-gradient(circle at top left, rgba(232,201,109,.08), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(255,107,107,.05), transparent 25%),
+    #06080f;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.SideBar{
+  width:240px;
+  min-width:240px;
+  height:100vh;
+
+  position:sticky;
+  top:0;
+
+  background:#0b1020;
+
+  border-right:1px solid rgba(255,255,255,.06);
+
+  padding:24px 14px;
+
+  overflow-y:auto;
+
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.SideBar::before{
+  content:"DevMovies";
+
+  font-family:'Bebas Neue',sans-serif;
+  font-size:36px;
+  letter-spacing:3px;
+
+  color:#e8c96d;
+
+  margin-bottom:18px;
+  padding-bottom:18px;
+
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.SideBar button{
+  border:none;
+
+  background:transparent;
+
+  color:rgba(255,255,255,.55);
+
+  padding:12px 14px;
+
+  border-radius:12px;
+
+  text-align:left;
+
+  cursor:pointer;
+
+  transition:.2s;
+}
+
+.SideBar button:hover{
+  background:rgba(255,255,255,.05);
+  color:#fff;
+  transform:translateX(4px);
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.MainContent{
+  flex:1;
+
+  width:100%;
+
+  padding:32px;
+
+  display:flex;
+  flex-direction:column;
+
+  align-items:center;
+}
+
+.MainContent h3{
+  width:100%;
+
+  font-family:'Bebas Neue',sans-serif;
+
+  font-size:48px;
+
+  letter-spacing:2px;
+
+  margin-bottom:8px;
+}
+
+.MainContent p{
+  width:100%;
+
+  color:rgba(255,255,255,.55);
+
+  margin-bottom:24px;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.SearchBar{
+  width:100%;
+  margin-bottom:24px;
+}
+
+.SearchBar input{
+  width:100%;
+
+  height:58px;
+
+  border:none;
+
+  outline:none;
+
+  padding:0 20px;
+
+  border-radius:16px;
+
+  background:#111827;
+
+  color:#fff;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  transition:.2s;
+}
+
+.SearchBar input:focus{
+  border-color:#e8c96d;
+  box-shadow:0 0 0 4px rgba(232,201,109,.12);
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+.Pagination{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+
+  margin-bottom:32px;
+}
+
+.Pagination button{
+  border:none;
+
+  background:#141b2d;
+
+  color:#fff;
+
+  padding:12px 22px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  transition:.2s;
+}
+
+.Pagination button:hover{
+  background:#1d2740;
+}
+
+.Pagination button:disabled{
+  opacity:.3;
+  cursor:not-allowed;
+}
+
+.Pagination p{
+  min-width:100px;
+  text-align:center;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.MovieGrid{
+  width:100%;
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(auto-fill,minmax(250px,1fr));
+
+  gap:25px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.Card{
+  background:#0f1729;
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+  cursor:pointer;
+
+  border:1px solid rgba(255,255,255,.06);
+
+  transition:.25s;
+}
+
+.Card:hover{
+  transform:translateY(-6px);
+
+  border-color:rgba(232,201,109,.3);
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,.4);
+}
+
+.Card img{
+  height:340px;
+  object-fit:cover;
+}
+
+.CardContent{
+  padding:20px;
+}
+
+.CardTitle{
+  font-family:'Bebas Neue',sans-serif;
+
+  font-size:22px;
+
+  letter-spacing:1px;
+
+  margin-bottom:10px;
+}
+
+.CardOverview{
+  color:rgba(255,255,255,.55);
+
+  font-size:14px;
+
+  line-height:1.7;
+
+  margin-bottom:18px;
+
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.CardFooter{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  border-top:1px solid rgba(255,255,255,.06);
+
+  padding-top:12px;
+}
+
+.CardRating{
+  color:#e8c96d;
+  font-size:14px;
+}
+
+.CardDate{
+  color:rgba(255,255,255,.45);
+  font-size:12px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.ModalOverlay{
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(0,0,0,.75);
+
+  backdrop-filter:blur(6px);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:20px;
+
+  z-index:9999;
+}
+
+.Modal{
+  width:100%;
+  max-width:900px;
+
+  background:#0f1729;
+
+  border-radius:24px;
+
+  overflow:hidden;
+
+  border:1px solid rgba(255,255,255,.08);
+
+  animation:modal .25s ease;
+}
+
+@keyframes modal{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.Modal img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+}
+
+.ModalContent{
+  padding:28px;
+}
+
+.ModalTitle{
+  font-family:'Bebas Neue',sans-serif;
+
+  font-size:42px;
+
+  letter-spacing:2px;
+
+  margin-bottom:18px;
+}
+
+.ModalOverview{
+  color:rgba(255,255,255,.7);
+
+  line-height:1.8;
+
+  margin-bottom:24px;
+}
+
+.ModalFooter{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.ModalFooter button{
+  border:none;
+
+  background:#e8c96d;
+
+  color:#000;
+
+  padding:12px 20px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  font-weight:600;
+}
+
+/* =========================
+   STATES
+========================= */
+
+.Loading,
+.Error{
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  font-size:22px;
+}
+
+.Error{
+  color:#ff6b6b;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+  .Container{
+    flex-direction:column;
+  }
+
+  .SideBar{
+    width:100%;
+    min-width:100%;
+    height:auto;
+
+    position:relative;
+
+    flex-direction:row;
+
+    overflow-x:auto;
+    overflow-y:hidden;
+  }
+
+  .SideBar::before{
+    display:none;
+  }
+
+  .SideBar button{
+    min-width:max-content;
+  }
+
+  .MainContent{
+    padding:20px;
+  }
+}
+
+@media(max-width:700px){
+
+  .MovieGrid{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .Modal img{
+    height:300px;
+  }
+
+  .ModalFooter{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+@media(max-width:500px){
+
+  .MovieGrid{
+    grid-template-columns:1fr;
+  }
+
+  .MainContent h3{
+    font-size:34px;
+  }
+}
